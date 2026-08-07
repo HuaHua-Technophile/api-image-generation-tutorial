@@ -234,13 +234,7 @@ FLUX、部分国内平台和托管服务常使用异步任务：
 推荐直接在浏览器地址栏输入：
 
 ```text
-https://wawazz.xyz/
-```
-
-也可以在搜索引擎中搜索：
-
-```text
-WAWA ZZ API
+https://wawazz.xyz/register?aff=AG2MMEGT3A47
 ```
 
 进入网站后，请核对浏览器地址栏中的域名是否为 `wawazz.xyz`，不要通过来源不明的群文件、短链接或仿冒登录页输入密码。
@@ -528,6 +522,5 @@ API 密钥相当于账户密码和钱包授权，请遵守以下规则：
 - [Cherry Studio GitHub](https://github.com/CherryHQ/cherry-studio)
 - [GPT Image Playground](https://gpt-image-playground.cooksleep.dev/)
 - [GPT Image Playground GitHub](https://github.com/CookSleep/gpt_image_playground)
-- [WAWA ZZ API](https://wawazz.xyz/)
+- [WAWA ZZ API](https://wawazz.xyz/register?aff=AG2MMEGT3A47)
 
-> 发布前检查：更新模型名次和价格；补充控制台截图；所有截图隐藏邮箱、余额、用户 ID、邀请码、API Key 和 URL 中的令牌。
