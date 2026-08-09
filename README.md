@@ -234,10 +234,10 @@ FLUX、部分国内平台和托管服务常使用异步任务：
 推荐直接在浏览器地址栏输入：
 
 ```text
-https://wawazz.xyz/register?aff=AG2MMEGT3A47
+https://direct.wawazz.xyz/register?aff=AG2MMEGT3A47
 ```
 
-进入网站后，请核对浏览器地址栏中的域名是否为 `wawazz.xyz`，不要通过来源不明的群文件、短链接或仿冒登录页输入密码。
+进入网站后，请核对浏览器地址栏中的域名是否为 `direct.wawazz.xyz`，不要通过来源不明的群文件、短链接或仿冒登录页输入密码。
 
 打开网站后会进入登录页。已有账户的用户可直接填写邮箱和密码；首次使用时，点击登录框下方的“注册”。
 
@@ -387,7 +387,11 @@ sk-abcd****wxyz
 - 自行部署 GPT Image Playground；
 - 改用 Cherry Studio 或 Python 在本地发起请求。
 
-### 10.3 在线工具的安全提醒
+### 10.3 另一个开源项目：alasano/gpt-image-playground
+
+如果希望尝试另一个开源方案，还可以参考 [alasano/gpt-image-playground](https://github.com/alasano/gpt-image-playground)。该项目可按照仓库 README 自行部署；部署后，在项目配置中填写 WAWA 控制台提供的兼容接口地址、API 密钥和模型 ID。具体配置项请以项目说明和 WAWA 文档当前显示为准。
+
+### 10.4 在线工具的安全提醒
 
 API 密钥一旦填入网页，就会由该网页的前端代码处理。即使开源项目声称只保存在本地浏览器，也建议：
 
@@ -522,5 +526,6 @@ API 密钥相当于账户密码和钱包授权，请遵守以下规则：
 - [Cherry Studio GitHub](https://github.com/CherryHQ/cherry-studio)
 - [GPT Image Playground](https://gpt-image-playground.cooksleep.dev/)
 - [GPT Image Playground GitHub](https://github.com/CookSleep/gpt_image_playground)
-- [WAWA ZZ API](https://wawazz.xyz/register?aff=AG2MMEGT3A47)
+- [alasano/gpt-image-playground GitHub](https://github.com/alasano/gpt-image-playground)
+- [WAWA ZZ API](https://direct.wawazz.xyz/register?aff=AG2MMEGT3A47)
 
