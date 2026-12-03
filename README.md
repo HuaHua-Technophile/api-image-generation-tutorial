@@ -1,22 +1,58 @@
 # 从零开始使用生图模型 API：模型选择、API 中转站与实战教程
 
-- [1. AI 生图已经发展到了什么程度](#1-ai-生图已经发展到了什么程度)
-- [2. 当前主流生图与图片编辑模型](#2-当前主流生图与图片编辑模型)
-- [3. 去哪里查看模型能力排行](#3-去哪里查看模型能力排行)
-- [4. 不同模型的 API 格式有什么区别](#4-不同模型的-api-格式有什么区别)
-- [5. 直接使用官方 API 有哪些不便](#5-直接使用官方-api-有哪些不便)
-- [6. 为什么选择第三方 API 中转站](#6-为什么选择第三方-api-中转站)
-- [7. 如何找到并进入 WAWA ZZ API](#7-如何找到并进入-wawa-zz-api)
-- [8. 如何创建 API 密钥](#8-如何创建-api-密钥)
-- <span style="color: red;">[9. 方法一：在 Cherry Studio 中使用](#9-方法一在-cherry-studio-中使用)</span>
-- <span style="color: red;">[10. 方法二：使用在线 GPT Image Playground](#10-方法二使用在线-gpt-image-playground)</span>
-- <span style="color: red;">[11. 方法三：使用 curl 或 Python 直接调用](#11-方法三使用-curl-或-python-直接调用)</span>
-- [12. 常见报错与解决方法](#12-常见报错与解决方法)
-- [13. 密钥与隐私安全](#13-密钥与隐私安全)
+<p align="center">
+  <a href="https://huahua-technophile.github.io/api-image-generation-tutorial/">
+    <img src="docs/showcase/banner.jpg" width="1100" alt="生图 API 实战教程。示意封面依次展示提示纸、连接线与山景照片。">
+  </a>
+</p>
 
-> <span style="color: red;"><strong>不想看前面的介绍，想直接上手？请跳到：</strong></span> [方法一：Cherry Studio](#9-方法一在-cherry-studio-中使用)｜[方法二：在线 GPT Image Playground](#10-方法二使用在线-gpt-image-playground)｜[方法三：curl 或 Python](#11-方法三使用-curl-或-python-直接调用)
+拿到一个生图接口以后，先要弄清楚它接收什么请求，接着选一种工具试出第一张图。这份教程依次讲模型和接口，再用 Cherry Studio、GPT Image Playground、curl 或 Python 演示配置、生成和排错。
+
+[打开教程导览](https://huahua-technophile.github.io/api-image-generation-tutorial/) · [先核对接口格式](#4-不同模型的-api-格式有什么区别) · [按报错排查](#12-常见报错与解决方法)
+
+## 从哪一节开始
+
+- **在本地客户端操作**。打开 [Cherry Studio 小节](#9-方法一在-cherry-studio-中使用)，从添加供应商、选图片模型开始，再生成一张测试图。
+- **在浏览器里先试一张**。打开 [GPT Image Playground 小节](#10-方法二使用在线-gpt-image-playground)，先看[在线工具的安全提醒](#104-在线工具的安全提醒)，再配置接口、预览和下载结果。
+- **想看到请求和返回值**。从 [curl 或 Python 小节](#11-方法三使用-curl-或-python-直接调用) 开始，再到接口一节核对路径、字段和返回格式。
+
+正文以 WAWA ZZ API 为配置示例，两条注册链接带推荐参数，也可以自行从供应商官网进入。截图记录的是当时的操作，模型列表、接口地址和计费以所用供应商的文档与控制台为准。初次测试从一张开始。若服务提供独立测试项目、密钥限额或项目预算，可按其支持的方式限制测试支出。详见[密钥与隐私安全](#13-密钥与隐私安全)。
+
+## 跟着做一遍，留下三个结果
+
+| 读到哪里 | 这一段做完后应该看到什么 |
+| --- | --- |
+| [接口格式](#4-不同模型的-api-格式有什么区别) | 能从服务文档找出请求路径、模型字段，以及返回的是图片链接、图片数据还是任务编号。 |
+| [添加图片模型](#92-添加图片模型) | 在客户端看到并选中一个图片模型。先用如「木桌上一只白瓷杯，窗边自然光」这样的简短提示测试一张。 |
+| [curl 或 Python](#11-方法三使用-curl-或-python-直接调用) | 能把接口响应保存成可打开的图片。请求出错时，记下状态码、模型名和接口类型，再按[排错表](#12-常见报错与解决方法)对照。 |
+
+<p>
+  <a href="images/09-cherry-add-all-models.webp"><img src="images/09-cherry-add-all-models.webp" width="440" alt="Cherry Studio 原教程截图，展示供应商配置里添加的图片模型清单。"></a>
+</p>
+
+这是原教程的模型列表。点击看原图；你的供应商和模型名可以不同。记录排查信息时，保留状态码和不含凭据的错误说明即可。
+
+<details>
+<summary>查看完整目录</summary>
+
+1. [AI 生图已经发展到了什么程度](#1-ai-生图已经发展到了什么程度)
+2. [当前主流生图与图片编辑模型](#2-当前主流生图与图片编辑模型)
+3. [去哪里查看模型能力排行](#3-去哪里查看模型能力排行)
+4. [不同模型的 API 格式有什么区别](#4-不同模型的-api-格式有什么区别)
+5. [直接使用官方 API 有哪些不便](#5-直接使用官方-api-有哪些不便)
+6. [为什么选择 WAWA ZZ API](#6-为什么选择-wawa-zz-api)
+7. [如何找到并进入 WAWA ZZ API](#7-如何找到并进入-wawa-zz-api)
+8. [如何创建 API 密钥](#8-如何创建-api-密钥)
+9. [方法一，在 Cherry Studio 中使用](#9-方法一在-cherry-studio-中使用)
+10. [方法二，使用在线 GPT Image Playground](#10-方法二使用在线-gpt-image-playground)
+11. [方法三，使用 curl 或 Python 直接调用](#11-方法三使用-curl-或-python-直接调用)
+12. [常见报错与解决方法](#12-常见报错与解决方法)
+13. [密钥与隐私安全](#13-密钥与隐私安全)
+
+</details>
 
 ---
+
 
 ## 1. AI 生图已经发展到了什么程度
 
