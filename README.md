@@ -1,4 +1,6 @@
-# 生图 API 入门
+<a name="生图-api-入门"></a>
+
+# 🎨 生图 API 入门
 
 <p align="center">
   <a href="https://huahua-technophile.github.io/api-image-generation-tutorial/">
@@ -12,7 +14,15 @@
 
 [🌐 网页导览](https://huahua-technophile.github.io/api-image-generation-tutorial/) · [🔐 密钥安全](#13-密钥与隐私安全)
 
-## 从哪一节开始
+<a name="从哪一节开始"></a>
+
+## 🧭 从哪一节开始
+
+| 你手头有什么 | 建议先看 |
+| --- | --- |
+| 想在本机客户端选模型 | [Cherry Studio](#9-方法一在-cherry-studio-中使用) |
+| 想看浏览器里的生成界面 | [GPT Image Playground](#10-方法二使用在线-gpt-image-playground) |
+| 想核对请求字段或响应 | [接口对照](#4-不同模型的-api-格式有什么区别) · [curl 与 Python](#11-方法三使用-curl-或-python-直接调用) |
 
 - **想在桌面客户端操作**。打开 [Cherry Studio 小节](#9-方法一在-cherry-studio-中使用)，添加供应商和图片模型，确认客户端已经选中该模型。
 - **想先看浏览器里怎样操作**。打开 [GPT Image Playground 小节](#10-方法二使用在线-gpt-image-playground)，先读[在线工具的安全提醒](#104-在线工具的安全提醒)，再了解配置、预览与下载。
@@ -21,7 +31,11 @@
 > [!NOTE]
 > 正文采用 WAWA ZZ API 举例，两条注册链接带推荐参数。也可直接从供应商官网进入。截图记录的是当时的操作，模型名、接口与价格以你所用供应商的文档和控制台为准。
 
-## 跟着做一遍，留下三个结果
+<a name="跟着做一遍留下三个结果"></a>
+
+## 🧪 跟着做一遍，留下三个结果
+
+[![首次生图请求的三个步骤，读接口、只试一张、打开结果并记录错误或输出](docs/showcase/first-request-map.png)](docs/showcase/first-request-map.png)
 
 1. **写下路径与返回类型。** 从供应商文档找到请求路径和模型字段，确认它返回图片链接、图片数据，还是需要继续查询的任务编号。
 2. **选中模型，只试一张。** 可以用「木桌上一只白瓷杯，窗边自然光」这样的提示词。若供应商提供测试项目、密钥限额或项目预算，先限制测试的使用范围。
@@ -31,7 +45,7 @@
   <a href="images/09-cherry-add-all-models.webp"><img src="images/09-cherry-add-all-models.webp" width="500" alt="Cherry Studio 原教程截图，供应商配置中显示已添加的图片模型清单。"></a>
 </p>
 
-原教程的 Cherry Studio 模型列表。点击可以看原图，对照自己的模型是否出现在列表中。
+*原教程的 Cherry Studio 模型列表。点击可放大，对照自己的模型是否出现在列表中。*
 
 <details>
 <summary>查看完整目录</summary>
@@ -55,7 +69,9 @@
 ---
 
 
-## 1. AI 生图已经发展到了什么程度
+<a name="1-ai-生图已经发展到了什么程度"></a>
+
+## 🖼️ 1. AI 生图已经发展到了什么程度
 
 早期的 AI 生图更像“抽卡”：输入一句提示词，得到一张大致符合主题、但细节经常失控的图片。如今的主流模型已经从单纯的“文生图工具”，逐渐发展成了可以理解自然语言、参考多张图片并反复修改的视觉创作助手。
 
@@ -71,7 +87,9 @@
 
 不过，AI 生图仍然不是完全可控的 Photoshop。超长文字、精确的小字号排版、复杂手部动作、多人关系、严格产品结构以及跨几十张图片的绝对一致性，仍可能需要多次生成或人工修图。
 
-## 2. 当前主流生图与图片编辑模型
+<a name="2-当前主流生图与图片编辑模型"></a>
+
+## 🧩 2. 当前主流生图与图片编辑模型
 
 下表不是一份永久排名，而是帮助新手快速认识目前经常被讨论和接入 API 平台的模型家族。
 
@@ -99,7 +117,9 @@
 
 上表适合用来快速认识模型，但不能代替实际效果对比。如果想了解模型在真实用户投票中的近期表现，可以继续查看下一节的 Arena 榜单。
 
-## 3. 去哪里查看模型能力排行
+<a name="3-去哪里查看模型能力排行"></a>
+
+## 📊 3. 去哪里查看模型能力排行
 
 推荐查看 [Arena 图像编辑模型榜单](https://arena.ai/leaderboard/image-edit)。
 
@@ -115,7 +135,9 @@ Arena 采用匿名对战和用户投票的方式，让两个模型对同一任�
 4. **查看投票数量**：票数越多，结果通常越稳定。
 5. **最终仍要自己测试**：用自己的商品图、人物图和提示词进行同条件对比，才最有参考价值。
 
-## 4. 不同模型的 API 格式有什么区别
+<a name="4-不同模型的-api-格式有什么区别"></a>
+
+## 🔌 4. 不同模型的 API 格式有什么区别
 
 “平台支持某个模型”不代表所有模型都能用同一种请求格式。当前常见接口大致可以分为四类。
 
@@ -227,7 +249,9 @@ FLUX、部分国内平台和托管服务常使用异步任务：
 
 因此，配置第三方 API 时最重要的不是“照抄官方示例”，而是同时确认：**Base URL、接口路径、模型名称、请求格式和返回格式**。
 
-## 5. 直接使用官方 API 有哪些不便
+<a name="5-直接使用官方-api-有哪些不便"></a>
+
+## 🧾 5. 直接使用官方 API 有哪些不便
 
 官方 API 的优点是来源直接、文档权威、模型更新及时，适合对合规性和稳定性要求较高的生产项目。不过，对国内个人用户或想同时测试多家模型的人来说，也可能遇到一些实际门槛：
 
@@ -242,7 +266,9 @@ FLUX、部分国内平台和托管服务常使用异步任务：
 
 如果只使用一家模型，且能够顺利注册和支付，官方 API 通常仍是首选。如果需要频繁横向测试多家模型，中转站会更省配置时间。
 
-## 6. 为什么选择 WAWA ZZ API
+<a name="6-为什么选择-wawa-zz-api"></a>
+
+## 📋 6. 为什么选择 WAWA ZZ API
 
 如果你的目标是先把多种生图模型跑起来，再根据实际效果决定长期使用哪一家，WAWA ZZ API 可以作为一个比较省事的入口。它把不同厂商的模型集中在同一个控制台中，用户通常只需要注册一个账户、创建一个 API 密钥，就能在统一的模型列表里进行测试和切换。
 
@@ -266,7 +292,9 @@ FLUX、部分国内平台和托管服务常使用异步任务：
 - 业务图片是否包含个人隐私、未公开产品或客户资料；
 - 平台故障时是否准备了官方 API 或其他供应商作为备用线路。
 
-## 7. 如何找到并进入 WAWA ZZ API
+<a name="7-如何找到并进入-wawa-zz-api"></a>
+
+## 🌐 7. 如何找到并进入 WAWA ZZ API
 
 推荐直接在浏览器地址栏输入：
 
@@ -280,7 +308,9 @@ FLUX、部分国内平台和托管服务常使用异步任务：
 
 <p align="center"><img src="images/02-wawa-register-page.webp" alt="WAWA ZZ API 注册页" width="900"></p>
 
-## 8. 如何创建 API 密钥
+<a name="8-如何创建-api-密钥"></a>
+
+## 🔑 8. 如何创建 API 密钥
 
 由于控制台版本可能更新，菜单名称可能显示为“API 密钥”“令牌管理”“Token”“个人设置”或相似名称。
 
@@ -318,7 +348,9 @@ sk-abcd****wxyz
 
 <p align="center"><img src="images/05-wawa-copy-image-endpoint.webp" alt="复制 WAWA ZZ API 的生图地址" width="900"></p>
 
-## 9. 方法一：在 Cherry Studio 中使用
+<a name="9-方法一在-cherry-studio-中使用"></a>
+
+## 🖥️ 9. 方法一：在 Cherry Studio 中使用
 
 [Cherry Studio](https://github.com/CherryHQ/cherry-studio) 是一款本地 AI 客户端，适合统一管理多个模型供应商。新版 Cherry Studio 的绘画功能可以显示支持图片生成接口的自定义供应商。
 
@@ -381,7 +413,9 @@ sk-abcd****wxyz
 
 <p align="center"><img src="images/13-cherry-generation-result.webp" alt="Cherry Studio 图片生成结果" width="760"></p>
 
-## 10. 方法二：使用在线 GPT Image Playground
+<a name="10-方法二使用在线-gpt-image-playground"></a>
+
+## 🖌️ 10. 方法二：使用在线 GPT Image Playground
 
 如果不想安装本地软件，可以使用 [GPT Image Playground](https://gpt-image-playground.cooksleep.dev/)。其开源代码位于 [CookSleep/gpt_image_playground](https://github.com/CookSleep/gpt_image_playground)。
 
@@ -436,7 +470,9 @@ API 密钥一旦填入网页，就会由该网页的前端代码处理。即使�
 - 用完后可以直接删除或禁用该密钥；
 - 不要分享包含 `token=`、`key=` 或登录参数的完整网页地址。
 
-## 11. 方法三：使用 curl 或 Python 直接调用
+<a name="11-方法三使用-curl-或-python-直接调用"></a>
+
+## ⌨️ 11. 方法三：使用 curl 或 Python 直接调用
 
 以下代码按常见的 OpenAI Images API 兼容格式编写。请将 Base URL、模型名称和参数替换成 WAWA 文档给出的实际值。
 
@@ -521,7 +557,9 @@ else:
 
 不同中转站的 SDK 兼容程度不同。如果 SDK 报参数错误，先用 curl 查看原始 JSON 响应，再根据平台文档调整。
 
-## 12. 常见报错与解决方法
+<a name="12-常见报错与解决方法"></a>
+
+## 🔍 12. 常见报错与解决方法
 
 | 报错或现象 | 常见原因 | 解决方法 |
 | --- | --- | --- |
@@ -536,7 +574,9 @@ else:
 | 图片文字错误 | 模型文字能力有限或提示不清楚 | 把需要显示的文字用引号标出，减少文字数量，多生成几次 |
 | 费用高于预期 | 使用了 high/4K、多张生成或高价模型 | 检查质量、尺寸、`n`、参考图数量和模型单价 |
 
-## 13. 密钥与隐私安全
+<a name="13-密钥与隐私安全"></a>
+
+## 🔐 13. 密钥与隐私安全
 
 API 密钥相当于账户密码和钱包授权，请遵守以下规则：
 
@@ -550,7 +590,9 @@ API 密钥相当于账户密码和钱包授权，请遵守以下规则：
 
 ---
 
-## 参考资料
+<a name="参考资料"></a>
+
+## 📚 参考资料
 
 - [Arena Image Edit Leaderboard](https://arena.ai/leaderboard/image-edit)
 - [OpenAI：Image generation guide](https://developers.openai.com/api/docs/guides/image-generation)
