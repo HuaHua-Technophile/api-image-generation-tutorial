@@ -1,6 +1,7 @@
 <a name="生图-api-入门"></a>
+<a name="-生图-api-入门"></a>
 
-# 🎨 生图 API 入门
+# 🎨 生图 API
 
 <p align="center">
   <a href="https://huahua-technophile.github.io/api-image-generation-tutorial/">
