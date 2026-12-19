@@ -2,12 +2,41 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (() => {
+      const key = 'appearance:' + location.pathname.replace(/index[.]html$/, '');
+      const media = matchMedia('(prefers-color-scheme: dark)');
+      let mode;
+      try { mode = localStorage.getItem(key); } catch {}
+      if (!['light', 'dark'].includes(mode)) mode = 'auto';
+      function apply() {
+        const dark = mode === 'auto' ? media.matches : mode === 'dark';
+        document.documentElement.dataset.scheme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name=color-scheme]').content = dark ? 'dark' : 'only light';
+        document.querySelector('meta[name=theme-color]').content = dark ? '#151719' : '#ffffff';
+      }
+      apply();
+      media.addEventListener('change', apply);
+      document.addEventListener('DOMContentLoaded', () => {
+        const select = document.getElementById('appearance');
+        select.value = mode;
+        select.hidden = false;
+        select.addEventListener('change', () => {
+          mode = select.value;
+          try { localStorage.setItem(key, mode); } catch {}
+          apply();
+        });
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f1e5">
   <title>从零开始使用生图模型 API · 选读指南</title>
   <meta name="description" content="按任务找到生图 API 教程的起点，从选模型、认接口，到在 Cherry Studio、GPT Image Playground 或代码中跑通请求，并排查常见问题。">
   <link rel="canonical" href="https://huahua-technophile.github.io/api-image-generation-tutorial/">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=scheme1">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -34,6 +63,7 @@
         <a href="#formats">接口对照</a>
         <a href="#clients">调用方式</a>
         <a href="#diagnose">问题排查</a>
+        <select hidden id="appearance" aria-label="配色"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select>
       </nav>
       <a class="repo" href="https://github.com/HuaHua-Technophile/api-image-generation-tutorial">GitHub <span aria-hidden="true">↗</span></a>
     </div>
