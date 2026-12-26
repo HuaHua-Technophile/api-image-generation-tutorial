@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://huahua-technophile.github.io/api-image-generation-tutorial/">
-    <img src="docs/showcase/banner.jpg" width="1100" alt="生图 API 实战教程的示意封面，提示纸通过连接线变成山景照片。">
+    <img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/docs/showcase/banner.jpg" width="1100" alt="生图 API 实战教程的示意封面，提示纸通过连接线变成山景照片。">
   </a>
 </p>
 
