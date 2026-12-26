@@ -1,19 +1,30 @@
-<a name="生图-api-入门"></a>
-<a name="-生图-api-入门"></a>
-
-# 🎨 生图 API
-
 <p align="center">
   <a href="https://huahua-technophile.github.io/api-image-generation-tutorial/">
     <img src="docs/showcase/banner.jpg" width="1100" alt="生图 API 实战教程的示意封面，提示纸通过连接线变成山景照片。">
   </a>
 </p>
 
+<h1 align="center"><a name="生图-api-入门"></a><a name="-生图-api-入门"></a><a name="-生图-api"></a>🎨 生图 API</h1>
+
+<div align="center">
+  <a href="#guide-11"><img alt="Cherry Studio" src="https://img.shields.io/badge/Cherry%20Studio-6252ac?style=flat-square"></a>
+  <a href="#guide-12"><img alt="Playground" src="https://img.shields.io/badge/Playground-087c90?style=flat-square"></a>
+  <a href="#guide-13"><img alt="curl / Python" src="https://img.shields.io/badge/curl%20%2F%20Python-7250bd?style=flat-square"></a>
+</div>
+
+<table>
+<tr><td>
+
 **第一次接生图 API，先拿到一张能打开的图片。** 这份教程从选模型、读接口文档讲起，再用 Cherry Studio、GPT Image Playground 或命令行提交同一个简单需求。三条路线可以任选其一。
 
-[🧭 路线](#从哪一节开始) · [🧪 试用](#跟着做一遍留下三个结果) · [🔍 排错](#12-常见报错与解决方法)
+<div align="center">
 
-[🌐 网页导览](https://huahua-technophile.github.io/api-image-generation-tutorial/) · [🔐 密钥安全](#13-密钥与隐私安全)
+[🧭 路线](#从哪一节开始) · [🧪 试用](#跟着做一遍留下三个结果) · [🔍 排错](#12-常见报错与解决方法)<br>[🌐 网页导览](https://huahua-technophile.github.io/api-image-generation-tutorial/) · [🔐 密钥安全](#13-密钥与隐私安全)
+
+</div>
+
+</td></tr>
+</table>
 
 <a name="从哪一节开始"></a>
 
@@ -351,6 +362,8 @@ sk-abcd****wxyz
 
 <a name="9-方法一在-cherry-studio-中使用"></a>
 
+<a name="guide-11"></a>
+
 ## 🖥️ 9. 方法一：在 Cherry Studio 中使用
 
 [Cherry Studio](https://github.com/CherryHQ/cherry-studio) 是一款本地 AI 客户端，适合统一管理多个模型供应商。新版 Cherry Studio 的绘画功能可以显示支持图片生成接口的自定义供应商。
@@ -416,6 +429,8 @@ sk-abcd****wxyz
 
 <a name="10-方法二使用在线-gpt-image-playground"></a>
 
+<a name="guide-12"></a>
+
 ## 🖌️ 10. 方法二：使用在线 GPT Image Playground
 
 如果不想安装本地软件，可以使用 [GPT Image Playground](https://gpt-image-playground.cooksleep.dev/)。其开源代码位于 [CookSleep/gpt_image_playground](https://github.com/CookSleep/gpt_image_playground)。
@@ -472,6 +487,8 @@ API 密钥一旦填入网页，就会由该网页的前端代码处理。即使�
 - 不要分享包含 `token=`、`key=` 或登录参数的完整网页地址。
 
 <a name="11-方法三使用-curl-或-python-直接调用"></a>
+
+<a name="guide-13"></a>
 
 ## ⌨️ 11. 方法三：使用 curl 或 Python 直接调用
 
