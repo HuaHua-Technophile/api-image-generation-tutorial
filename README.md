@@ -12,19 +12,17 @@
   <a href="#guide-13"><img alt="curl / Python" src="https://img.shields.io/badge/curl%20%2F%20Python-7250bd?style=flat-square"></a>
 </div>
 
-<table>
-<tr><td>
+<div align="center">
 
 **第一次接生图 API，先拿到一张能打开的图片。** 这份教程从选模型、读接口文档讲起，再用 Cherry Studio、GPT Image Playground 或命令行提交同一个简单需求。三条路线可以任选其一。
+
+</div>
 
 <div align="center">
 
 [🧭 路线](#从哪一节开始) · [🧪 试用](#跟着做一遍留下三个结果) · [🔍 排错](#12-常见报错与解决方法)<br>[🌐 网页导览](https://huahua-technophile.github.io/api-image-generation-tutorial/) · [🔐 密钥安全](#13-密钥与隐私安全)
 
 </div>
-
-</td></tr>
-</table>
 
 <a name="从哪一节开始"></a>
 
@@ -47,17 +45,21 @@
 
 ## 🧪 跟着做一遍，留下三个结果
 
-[![首次生图请求的三个步骤，读接口、只试一张、打开结果并记录错误或输出](docs/showcase/first-request-map.png)](docs/showcase/first-request-map.png)
+<div align="center">
+
+[![首次生图请求的三个步骤，读接口、只试一张、打开结果并记录错误或输出](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/docs/showcase/first-request-map.png)](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/docs/showcase/first-request-map.png)
+
+</div>
 
 1. **写下路径与返回类型。** 从供应商文档找到请求路径和模型字段，确认它返回图片链接、图片数据，还是需要继续查询的任务编号。
 2. **选中模型，只试一张。** 可以用「木桌上一只白瓷杯，窗边自然光」这样的提示词。若供应商提供测试项目、密钥限额或项目预算，先限制测试的使用范围。
 3. **存好结果或记下错误。** 打开下载后的图片，核对文件能否读取。失败时，只记录状态码、模型名、接口类型和去除凭据的错误说明，再按[排错表](#12-常见报错与解决方法)对照。
 
-<p>
-  <a href="images/09-cherry-add-all-models.webp"><img src="images/09-cherry-add-all-models.webp" width="500" alt="Cherry Studio 原教程截图，供应商配置中显示已添加的图片模型清单。"></a>
-</p>
+<div align="center">
 
-*原教程的 Cherry Studio 模型列表。点击可放大，对照自己的模型是否出现在列表中。*
+<a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/09-cherry-add-all-models.webp" title="Cherry Studio 原教程截图，供应商配置中显示已添加的图片模型清单。"><em>原教程的 Cherry Studio 模型列表。点击可放大，对照自己的模型是否出现在列表中。</em></a>
+
+</div>
 
 <details>
 <summary>查看完整目录</summary>
@@ -314,11 +316,11 @@ FLUX、部分国内平台和托管服务常使用异步任务：
 
 打开网站后会进入登录页。已有账户的用户可直接填写邮箱和密码；首次使用时，点击登录框下方的“注册”。
 
-<p align="center"><img src="images/01-wawa-login-page.webp" alt="WAWA ZZ API 登录页" width="900"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/01-wawa-login-page.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/01-wawa-login-page.webp" alt="WAWA ZZ API 登录页" width="900"></a></p>
 
 注册页需要填写邮箱和密码。完成注册后返回登录页，登录并进入控制台。
 
-<p align="center"><img src="images/02-wawa-register-page.webp" alt="WAWA ZZ API 注册页" width="900"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/02-wawa-register-page.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/02-wawa-register-page.webp" alt="WAWA ZZ API 注册页" width="900"></a></p>
 
 <a name="8-如何创建-api-密钥"></a>
 
@@ -331,7 +333,7 @@ FLUX、部分国内平台和托管服务常使用异步任务：
 1. 登录 WAWA ZZ API，在左侧菜单进入“API 密钥”。
 2. 点击页面右上角的“创建密钥”。
 
-<p align="center"><img src="images/03-wawa-create-api-key.webp" alt="在 WAWA 控制台创建 API 密钥" width="900"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/03-wawa-create-api-key.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/03-wawa-create-api-key.webp" alt="在 WAWA 控制台创建 API 密钥" width="900"></a></p>
 
 3. 为密钥填写容易识别的名称，例如 `Cherry Studio 生图`、`Web 生图`。
 4. 按实际需要设置额度、有效期与并发限制；如果页面提供分组，选择可调用目标生图模型的分组。
@@ -351,14 +353,14 @@ sk-abcd****wxyz
 
 创建完成后，密钥列表会显示名称、所属分组、额度、有效期和状态等信息。建议为不同软件分别创建密钥，发生泄露或异常时可以单独停用。
 
-<p align="center"><img src="images/04-wawa-api-key-list.webp" alt="WAWA API 密钥列表与脱敏密钥" width="900"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/04-wawa-api-key-list.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/04-wawa-api-key-list.webp" alt="WAWA API 密钥列表与脱敏密钥" width="900"></a></p>
 
 接下来还需要从 WAWA 的文档或控制台复制两项信息：
 
 - **API Base URL**：例如 `https://某个接口域名/v1`；不要凭经验猜测，以控制台显示为准。
 - **模型名称**：例如 `gpt-image-2`；模型名必须与平台模型列表完全一致。
 
-<p align="center"><img src="images/05-wawa-copy-image-endpoint.webp" alt="复制 WAWA ZZ API 的生图地址" width="900"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/05-wawa-copy-image-endpoint.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/05-wawa-copy-image-endpoint.webp" alt="复制 WAWA ZZ API 的生图地址" width="900"></a></p>
 
 <a name="9-方法一在-cherry-studio-中使用"></a>
 
@@ -373,14 +375,14 @@ sk-abcd****wxyz
 1. 从 Cherry Studio 官方网站或官方 GitHub 下载并安装软件。
 2. 在主界面左下角点击齿轮按钮，打开“设置”。
 
-<p align="center"><img src="images/06-cherry-open-settings.webp" alt="打开 Cherry Studio 设置" width="760"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/06-cherry-open-settings.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/06-cherry-open-settings.webp" alt="打开 Cherry Studio 设置" width="760"></a></p>
 
 3. 进入“模型服务”，滚动到供应商列表底部，点击“添加服务商”。
 4. 填写供应商名称，例如 `WAWA ZZ API 生图`。
 5. 粘贴刚刚创建的专用 API 密钥。
 6. 在 OpenAI 端点中填写 WAWA 控制台显示的 API 地址，然后点击“添加”。
 
-<p align="center"><img src="images/07-cherry-add-provider.webp" alt="在 Cherry Studio 中添加 WAWA 自定义供应商" width="760"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/07-cherry-add-provider.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/07-cherry-add-provider.webp" alt="在 Cherry Studio 中添加 WAWA 自定义供应商" width="760"></a></p>
 
 > Base URL 最容易填错。如果控制台给出的地址已经以 `/v1` 结尾，就不要再重复添加 `/v1/v1`。
 
@@ -389,11 +391,11 @@ sk-abcd****wxyz
 1. 选中刚添加的供应商，确认 API 密钥和 API 地址已经保存。
 2. 点击“获取模型列表”。
 
-<p align="center"><img src="images/08-cherry-fetch-models.webp" alt="在 Cherry Studio 中获取模型列表" width="760"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/08-cherry-fetch-models.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/08-cherry-fetch-models.webp" alt="在 Cherry Studio 中获取模型列表" width="760"></a></p>
 
 3. 在弹出的模型列表中确认图片模型，点击右上角“添加全部模型”；也可以只点击目标模型右侧的加号。
 
-<p align="center"><img src="images/09-cherry-add-all-models.webp" alt="将图片模型添加到 Cherry Studio" width="760"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/09-cherry-add-all-models.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/09-cherry-add-all-models.webp" alt="将图片模型添加到 Cherry Studio" width="760"></a></p>
 
 4. 如果自动获取失败，点击模型区域旁的加号，手动添加 WAWA 模型列表中显示的完整模型 ID。
 5. 如 Cherry Studio 要求设置模型类型，请选择当前版本对应的图片生成或绘画类型。
@@ -405,7 +407,7 @@ sk-abcd****wxyz
 1. 点击左侧调色板图标，打开“绘画”页面。
 2. 点击底部的模型选择器，在 `WAWA ZZ API 生图` 分组中选择图片模型，例如 `GPT-Image-2`。
 
-<p align="center"><img src="images/10-cherry-select-image-model.webp" alt="在 Cherry Studio 绘画页面选择图片模型" width="760"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/10-cherry-select-image-model.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/10-cherry-select-image-model.webp" alt="在 Cherry Studio 绘画页面选择图片模型" width="760"></a></p>
 
 3. 打开生成参数，选择生成数量、质量和尺寸。首次测试建议生成 1 张，并使用较低质量或较小尺寸控制费用。
 4. 输入提示词，然后点击右下角发送按钮。
@@ -417,15 +419,15 @@ sk-abcd****wxyz
 居中直视镜头，柔和棚拍光，浅色背景，真实毛发与材质细节。
 ```
 
-<p align="center"><img src="images/11-cherry-configure-generation.webp" alt="设置 Cherry Studio 生图参数并提交" width="760"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/11-cherry-configure-generation.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/11-cherry-configure-generation.webp" alt="设置 Cherry Studio 生图参数并提交" width="760"></a></p>
 
 提交后，生成区域会显示加载状态。图片模型通常比文本模型耗时更长，请等待任务完成，避免短时间内反复提交造成重复扣费。
 
-<p align="center"><img src="images/12-cherry-generation-progress.webp" alt="Cherry Studio 等待图片生成" width="760"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/12-cherry-generation-progress.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/12-cherry-generation-progress.webp" alt="Cherry Studio 等待图片生成" width="760"></a></p>
 
 生成完成后，可在结果页预览、缩放、复制或保存图片。
 
-<p align="center"><img src="images/13-cherry-generation-result.webp" alt="Cherry Studio 图片生成结果" width="760"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/13-cherry-generation-result.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/13-cherry-generation-result.webp" alt="Cherry Studio 图片生成结果" width="760"></a></p>
 
 <a name="10-方法二使用在线-gpt-image-playground"></a>
 
@@ -444,11 +446,11 @@ sk-abcd****wxyz
 3. 在“API 配置”中选择 OpenAI 兼容接口。
 4. 填写 WAWA 提供的 API URL，以及为该网站单独创建的 API 密钥。
 
-<p align="center"><img src="images/14-playground-configure-provider.webp" alt="在 GPT Image Playground 中配置 WAWA API" width="900"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/14-playground-configure-provider.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/14-playground-configure-provider.webp" alt="在 GPT Image Playground 中配置 WAWA API" width="900"></a></p>
 
 5. 向下滚动，填写模型 ID，例如 `gpt-image-2`，并开启“返回 Base64 图片数据”。中转站未提供可公开访问的图片 URL 时，这个选项尤其重要。
 
-<p align="center"><img src="images/15-playground-enable-base64.webp" alt="在 GPT Image Playground 中开启 Base64 图片返回" width="900"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/15-playground-enable-base64.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/15-playground-enable-base64.webp" alt="在 GPT Image Playground 中开启 Base64 图片返回" width="900"></a></p>
 
 6. 保存设置并返回画廊。
 
@@ -458,12 +460,12 @@ sk-abcd****wxyz
 2. 首次测试建议生成 1 张，并先使用较低质量或较小尺寸。
 3. 点击右下角箭头提交任务；任务卡片会显示生成进度。
 
-<p align="center"><img src="images/16-playground-generation-progress.webp" alt="GPT Image Playground 图片生成进度" width="900"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/16-playground-generation-progress.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/16-playground-generation-progress.webp" alt="GPT Image Playground 图片生成进度" width="900"></a></p>
 
 4. 生成完成后打开任务详情，核对尺寸、质量和模型等参数。
 5. 点击图片上方的下载按钮保存结果。
 
-<p align="center"><img src="images/17-playground-download-result.webp" alt="从 GPT Image Playground 下载生成结果" width="900"></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/17-playground-download-result.webp"><img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/api-image-generation-tutorial@main/images/17-playground-download-result.webp" alt="从 GPT Image Playground 下载生成结果" width="900"></a></p>
 
 如果出现 CORS 报错，说明浏览器不允许网页直接访问该 API 域名。此时可以：
 
